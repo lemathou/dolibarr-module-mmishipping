@@ -348,6 +348,15 @@ class modMMIShipping extends DolibarrModules
 	{
 		global $conf, $langs;
 
+		require_once __DIR__.'/../../lib/mmi_parameters.lib.php';
+		$paramFile = __DIR__.'/../../core/parameters.inc.php';
+		if (is_file($paramFile)) {
+			$arrayofparameters = array();
+			require $paramFile;
+			$this->const = mmi_parameters_merge_const($this->const, $arrayofparameters);
+		}
+
+
 		//$result = $this->_load_tables('/install/mysql/', 'mmishipping');
 		$result = $this->_load_tables('/mmishipping/sql/');
 		if ($result < 0) {
