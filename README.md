@@ -74,6 +74,19 @@
 - Modules MMI : `mmicommon`. **`mmicommon` doit être activé en premier.**
 - Modules cœur : `product`, `fournisseur`, `expedition`, `reception`.
 
+## Prérequis cœur (fork MMI)
+
+Ce module consomme des hooks ajoutés par le fork `19.0-mmi` :
+
+- `addMoreActionsButtons` (`compta/paiement/card.php`)
+- `getLabel` (`reception/class/reception.class.php`)
+- `printFieldListSearchParam` (`projet/tasks.php`)
+- `printFieldListWhere` (`projet/tasks.php`)
+- `printFieldPreListTitle` (`projet/tasks.php`)
+
+Sur un cœur Dolibarr upstream non patché, ces hooks ne sont pas appelés. Référence : `.mmi-pm/docs/migration/prerequis-coeur-modules.md` et `.mmi-pm/docs/migration/coeur-19.0-mmi.md`.
+
+
 ## Installation
 
 1. Copier le module dans `htdocs/custom/mmishipping` :
